@@ -92,7 +92,7 @@ function Orbit({ categories, active, onSelect }: Props) {
           const isActive = i === active;
           const col = COLORS[c.color];
           return (
-            <group key={c.id} position={nodes[i]}>
+            <group key={c.id} position={nodes[i] ?? [0, 0, 0]}>
               <Glow scale={isActive ? 2.2 : 1.1} color={col} opacity={isActive ? 0.7 : 0.4} />
               <mesh
                 scale={isActive ? 1.5 : 1}
