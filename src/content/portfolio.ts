@@ -206,13 +206,12 @@ export type TimelineEntry = {
   tags: string[];
 };
 
-/** Company names, job titles and dates are placeholders — edit them here. */
 export const timeline: TimelineEntry[] = [
   {
     phase: "Foundation",
     title: "Mechanical Engineering Graduate",
     org: "Engineering degree",
-    period: "Graduation year",
+    period: "",
     description:
       "Built a systems-thinking foundation: understanding how complex mechanisms work and fail.",
     tags: ["Systems thinking", "Problem solving"],
@@ -221,45 +220,19 @@ export const timeline: TimelineEntry[] = [
     phase: "Transition",
     title: "Moving into IT",
     org: "Self-driven transition",
-    period: "Year",
+    period: "",
     description:
       "Shifted into software, learning programming, Linux, cloud and backend fundamentals.",
     tags: ["Python", "Linux", "Backend"],
   },
   {
-    phase: "AI & Backend",
-    title: "Software Engineer",
-    org: "Company name",
-    period: "Start – End",
-    description: "Worked on a private RAG system for retrieving information from private knowledge sources.",
-    tags: ["Private RAG"],
-  },
-  {
-    phase: "Cloud Security",
-    title: "Software Engineer",
-    org: "Company name",
-    period: "Start – End",
+    phase: "Software Engineering",
+    title: "Junior Software Engineer",
+    org: "Intuitive Objects Service Pvt. Ltd.",
+    period: "Feb 2025 – Present",
     description:
-      "Built AWS monitoring and security intelligence: CloudTrail collection, Python pipelines, GeoIP enrichment and Grafana dashboards.",
-    tags: ["AWS", "CloudTrail", "Grafana"],
-  },
-  {
-    phase: "Endpoint Security",
-    title: "Software Engineer",
-    org: "Company name",
-    period: "Start – End",
-    description:
-      "Worked on Nethra Endpoint Compliance: cross-platform agents, compliance checks, RBAC and reporting.",
-    tags: ["Endpoint Compliance", "RBAC"],
-  },
-  {
-    phase: "Observability",
-    title: "Software Engineer",
-    org: "Company name",
-    period: "Start – Present",
-    description:
-      "Worked on JEDAI Monitoring: Grafana Alloy log collection, PostgreSQL storage, dashboards and Teams alerting.",
-    tags: ["Grafana Alloy", "Docker", "PostgreSQL"],
+      "Building security and monitoring platforms: a private RAG system, AWS cloud security monitoring, the Nethra endpoint compliance platform, and JEDAI monitoring intelligence.",
+    tags: ["Cloud Security", "Endpoint Compliance", "Observability", "Backend"],
   },
 ];
 
