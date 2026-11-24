@@ -21,8 +21,8 @@ export const contact = {
   email: "kapilkochi@gmail.com",
   linkedin: "https://www.linkedin.com/in/kapildev-k-69ab1a26b",
   github: "https://github.com/kapildev-k",
-  // Set to a file in /public (e.g. "/kapildev-k-resume.pdf") once available; empty hides the link target.
-  resumeUrl: "",
+  resumeUrl: "/__l5e/assets-v1/d4039fd7-f1cf-42c4-b757-7316a0197022/Kapildev_K_Resume.pdf",
+  photoUrl: "/__l5e/assets-v1/e82df2c6-306a-47d1-8e48-e8650cb46ed0/profile-picture.png",
 };
 
 export const about = {

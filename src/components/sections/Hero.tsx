@@ -26,14 +26,19 @@ export function Hero() {
 
       <div className="pointer-events-none relative z-10 mx-auto w-full max-w-6xl px-6 pt-16">
         <div className="max-w-2xl">
-          <motion.p
+          <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 1.6 }}
-            className="label-mono mb-6 text-cyan"
+            className="mb-6 flex items-center gap-4"
           >
-            {profile.title}
-          </motion.p>
+            <img
+              src={contact.photoUrl}
+              alt={`Portrait of ${profile.name}`}
+              className="neon-border shadow-glow h-14 w-14 rounded-full object-cover"
+            />
+            <p className="label-mono text-cyan">{profile.title}</p>
+          </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}

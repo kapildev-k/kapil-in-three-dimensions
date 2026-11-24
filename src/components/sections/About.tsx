@@ -1,4 +1,4 @@
-import { about, profile } from "@/content/portfolio";
+import { about, contact, profile } from "@/content/portfolio";
 import { SceneMount } from "@/components/site/SceneMount";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
@@ -38,12 +38,22 @@ export function About() {
         </div>
 
         <Reveal delay={0.15} className="relative">
-          <SceneMount
-            label="Layered geometric sculpture: glass dodecahedron, wireframe octahedron and a metallic torus knot"
-            className="aspect-square"
-          >
-            <AboutSculpture />
-          </SceneMount>
+          <div className="relative">
+            <SceneMount
+              label="Layered geometric sculpture: glass dodecahedron, wireframe octahedron and a metallic torus knot"
+              className="aspect-square"
+            >
+              <AboutSculpture />
+            </SceneMount>
+            <div className="glass-strong neon-border shadow-lift absolute -bottom-6 -left-4 w-36 overflow-hidden rounded-2xl md:-left-10 md:w-44">
+              <img
+                src={contact.photoUrl}
+                alt={`Portrait of ${profile.name}`}
+                className="aspect-[4/5] w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>
