@@ -27,10 +27,44 @@ export default function ProjectScene({ visual }: { visual: ProjectVisual }) {
         {visual === "observability" && <ObservabilityScene />}
         {visual === "cloud" && <CloudScene />}
         {visual === "rag" && <RagScene />}
+        {visual === "graph" && <SystemGraph variant="graph" />}
+        {visual === "identity" && <SystemGraph variant="identity" />}
+        {visual === "tally" && <SystemGraph variant="tally" />}
       </PointerRig>
       <AmbientDust />
     </SceneCanvas>
   );
+}
+
+/** Abstract infrastructure, identity and ledger diagrams rather than object stand-ins. */
+function SystemGraph({ variant }: { variant: "graph" | "identity" | "tally" }) {
+  const points = useMemo(() => {
+    if (variant === "identity") return Array.from({ length: 9 }, (_, i) => {
+      const a = i / 9 * Math.PI * 2;
+      return v(Math.cos(a) * 2.3, Math.sin(a) * 1.65, -0.3);
+    });
+    if (variant === "tally") return Array.from({ length: 6 }, (_, i) => v(-2 + i * 0.8, -0.9, 0));
+    return [v(-2.4, 1, 0), v(-0.8, 1.5, -0.5), v(1, 1.2, 0), v(2.3, 0, -0.3), v(0.9, -1.2, 0.4), v(-1, -1.3, 0.3), v(-2.1, -0.4, -0.2)];
+  }, [variant]);
+  const center = useMemo(() => v(0, variant === "tally" ? 1.1 : 0, 0.3), [variant]);
+  const segments = useMemo<[THREE.Vector3, THREE.Vector3][]>(() => variant === "graph" ? points.flatMap((p, i) => {
+    const next = points[(i + 1) % points.length];
+    return next ? [[p, next] as [THREE.Vector3, THREE.Vector3], [p, center] as [THREE.Vector3, THREE.Vector3]] : [];
+  }) : points.map((p) => [p, center]), [points, center, variant]);
+  const curves = useMemo(() => segments.map(([a, b]) => new THREE.LineCurve3(a, b)), [segments]);
+  const color = variant === "graph" ? palette.warm : variant === "identity" ? palette.cyan : palette.success;
+  return <>
+    <Links segments={segments} color={color} opacity={0.55} />
+    <Flow curves={curves} color={color} perCurve={1} size={0.12} speed={0.25} />
+    <Float speed={1.5} floatIntensity={0.2} rotationIntensity={0.15}>
+      <mesh position={center}><octahedronGeometry args={[0.55, 0]} />{metal(palette.navy, color, 0.8)}<Edges color={color} /></mesh>
+    </Float>
+    {points.map((point, i) => <group key={i} position={point}>
+      <mesh><boxGeometry args={variant === "tally" ? [0.35, 0.4 + i * 0.17, 0.3] : [0.44, 0.44, 0.44]} />{metal(palette.navy, i % 3 === 0 ? palette.violet : color, 0.5)}<Edges color={i % 3 === 0 ? palette.violet : color} /></mesh>
+      {variant === "identity" && <mesh rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.4, 0.014, 8, 32]} /><meshBasicMaterial color={color} /></mesh>}
+    </group>)}
+    {variant === "tally" && <Line points={[v(-2.6, -1.65, 0), v(2.6, -1.65, 0)]} color={palette.success} lineWidth={2} />}
+  </>;
 }
 
 function AmbientDust() {

@@ -5,6 +5,7 @@ import { SceneMount } from "@/components/site/SceneMount";
 import { Reveal } from "@/components/site/Reveal";
 import { trackSpotlight } from "@/components/site/spotlight";
 import { ProjectScene } from "@/components/three/lazy";
+import { ArchitectureDiagram } from "@/components/site/ArchitectureDiagram";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
@@ -29,6 +30,7 @@ function ProjectPage() {
   const { project } = Route.useLoaderData();
   const idx = projects.findIndex((p) => p.slug === project.slug);
   const next = projects[(idx + 1) % projects.length];
+  const study = project.caseStudy;
 
   return (
     <main className="relative min-h-screen">
@@ -49,6 +51,7 @@ function ProjectPage() {
           <p className="label-mono mb-4 mt-10 text-cyan">
             {project.index} — {project.category}
           </p>
+          {study && <p className="mb-5 flex flex-wrap gap-4 font-mono text-xs text-muted-foreground"><span className="text-success">{study.status}</span>{study.period}</p>}
           <h1 className="text-balance max-w-3xl text-4xl font-semibold leading-[1.05] md:text-6xl">
             {project.title}
           </h1>
@@ -60,15 +63,23 @@ function ProjectPage() {
         <Reveal delay={0.2}>
           <SceneMount
             label={project.visualCaption}
-            className="glass neon-border mt-12 h-[22rem] overflow-hidden rounded-3xl md:h-[28rem]"
+            className="mt-12 h-[22rem] overflow-hidden md:h-[28rem]"
           >
             <ProjectScene visual={project.visual} />
           </SceneMount>
         </Reveal>
 
+        {study && <>
+          <div className="mt-16 grid gap-10 border-t border-border pt-10 md:grid-cols-2">
+            <Reveal><h2 className="label-mono mb-5 text-muted-foreground">The problem</h2><p className="text-lg leading-relaxed text-muted-foreground">{study.problemStatement}</p></Reveal>
+            <Reveal delay={0.1}><h2 className="label-mono mb-5 text-cyan">The solution</h2><p className="text-lg leading-relaxed">{study.solutionOverview}</p></Reveal>
+          </div>
+          <section className="mt-16"><h2 className="text-2xl font-semibold">From inputs to outcomes</h2><ArchitectureDiagram key={project.slug} study={study} /></section>
+        </>}
+
         <div className="mt-16 grid gap-10 md:grid-cols-[1.4fr_1fr]">
           <Reveal>
-            <h2 className="label-mono mb-6 text-cyan">Key contributions</h2>
+            <h2 className="label-mono mb-6 text-cyan">My contributions</h2>
             <ul className="space-y-3.5">
               {project.contributions.map((c) => (
                 <li key={c} className="flex items-start gap-3 text-muted-foreground">
@@ -94,6 +105,17 @@ function ProjectPage() {
             </div>
           </Reveal>
         </div>
+
+        {study && <>
+          <section className="mt-16 border-t border-border pt-10">
+            <h2 className="text-2xl font-semibold">Technical implementation</h2>
+            <div className="mt-8 divide-y divide-border">{study.technicalImplementation.map((item, i) => <Reveal key={item} className="grid gap-4 py-5 sm:grid-cols-[3rem_1fr]"><span className="font-mono text-sm text-cyan">{String(i + 1).padStart(2, "0")}</span><p className="leading-relaxed text-muted-foreground">{item}</p></Reveal>)}</div>
+          </section>
+          <div className="mt-14 grid gap-12 md:grid-cols-2">
+            <section><h2 className="text-xl font-semibold">Engineering challenges</h2><ul className="mt-6 space-y-4">{study.challenges.map((item) => <li key={item} className="border-l border-violet/50 pl-4 leading-relaxed text-muted-foreground">{item}</li>)}</ul></section>
+            <section><h2 className="text-xl font-semibold text-success">Outcomes</h2><ul className="mt-6 space-y-4">{study.verifiedOutcomes.map((item) => <li key={item} className="flex items-start gap-3 leading-relaxed text-muted-foreground"><CheckCircle2 className="mt-1 size-4 shrink-0 text-success" />{item}</li>)}</ul></section>
+          </div>
+        </>}
 
         {next && (
           <Reveal className="mt-20">

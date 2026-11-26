@@ -1,3 +1,5 @@
+import { caseStudies, type CaseStudy } from "./case-studies";
+
 /**
  * All portfolio copy lives here. Edit this file to update names, links,
  * employers, dates and project details — components only render it.
@@ -12,7 +14,7 @@ export const profile = {
   intro:
     "I build practical software systems focused on cloud security, endpoint compliance, monitoring intelligence, backend engineering, and automation.",
   introLong:
-    "My work involves building real-world platforms, solving infrastructure challenges, designing data pipelines, and developing security-focused monitoring solutions.",
+    "My work spans graph-based attack path analysis, secure endpoint enrollment, private AI retrieval, cross-account AWS monitoring and centralized identity management.",
   story:
     "I don't just build interfaces. I engineer systems that monitor, protect, connect, and improve digital infrastructure.",
 };
@@ -29,7 +31,7 @@ export const about = {
   heading: "Engineering Beyond the Interface",
   paragraphs: [
     "I am a Mechanical Engineering graduate who transitioned into IT and developed experience working on software engineering, cloud infrastructure, cybersecurity monitoring, and backend systems.",
-    "I enjoy understanding complex systems, identifying engineering problems, and developing practical solutions.",
+    "After working in R&D and quality control at AquaSub Engineering, I brought that same systems-thinking discipline into software: tracing failure paths, validating assumptions and building practical tools for security and operations teams.",
   ],
   highlights: [
     "Software Engineering",
@@ -55,21 +57,21 @@ export const skillCategories: SkillCategory[] = [
     name: "Backend & Programming",
     short: "Backend",
     color: "primary",
-    skills: ["Python", "REST APIs", "Backend Development", "Automation"],
+    skills: ["Python", "FastAPI", "SQL", "Java", "REST APIs", "Backend Development", "Automation"],
   },
   {
     id: "cloud",
     name: "Cloud & Infrastructure",
     short: "Cloud",
     color: "cyan",
-    skills: ["AWS", "EC2", "CloudWatch", "CloudTrail", "Docker", "Linux"],
+    skills: ["AWS", "EC2", "VPC", "IAM", "S3", "EKS", "CloudWatch", "CloudTrail", "VPC Flow Logs", "Docker", "Linux", "Nginx"],
   },
   {
     id: "data",
     name: "Database & Visualization",
     short: "Data",
     color: "violet",
-    skills: ["PostgreSQL", "Neo4j", "Grafana"],
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Neo4j", "Apache AGE", "Graph Modeling", "Graph Traversal", "Grafana", "ChromaDB", "RAG", "BM25", "Embeddings", "Vector Search", "Ollama", "Docling"],
   },
   {
     id: "security",
@@ -83,6 +85,10 @@ export const skillCategories: SkillCategory[] = [
       "Log Analysis",
       "Threat Detection Concepts",
       "RBAC",
+      "Microsoft Entra ID",
+      "OAuth 2.0",
+      "IAM Policy Analysis",
+      "Grafana Alloy",
     ],
   },
   {
@@ -90,11 +96,11 @@ export const skillCategories: SkillCategory[] = [
     name: "Frontend",
     short: "Frontend",
     color: "warm",
-    skills: ["HTML", "CSS", "JavaScript", "React", "Next.js"],
+    skills: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Capacitor"],
   },
 ];
 
-export type ProjectVisual = "shield" | "observability" | "cloud" | "rag";
+export type ProjectVisual = "shield" | "observability" | "cloud" | "rag" | "graph" | "identity" | "tally";
 
 export type Project = {
   slug: string;
@@ -106,96 +112,45 @@ export type Project = {
   contributions: string[];
   visual: ProjectVisual;
   visualCaption: string;
+  caseStudy?: CaseStudy;
 };
 
-export const projects: Project[] = [
-  {
-    slug: "nethra-endpoint-compliance",
-    index: "01",
-    title: "Nethra Endpoint Compliance",
-    category: "Endpoint Security & Compliance",
-    overview:
-      "A centralized endpoint compliance platform designed to monitor device security posture across Windows, Linux, and macOS environments.",
-    technologies: [
-      "Windows / Linux / macOS agents",
-      "RBAC",
-      "Compliance dashboards",
-      "Agent release workflows",
-    ],
-    contributions: [
-      "Endpoint compliance monitoring.",
-      "Cross-platform agent management.",
-      "Firewall and disk encryption checks.",
-      "Antivirus and OS update monitoring.",
-      "Hardware and device inventory.",
-      "Enrollment and secure agent deployment.",
-      "Role-based access control.",
-      "Compliance reporting and dashboard development.",
-      "Agent release and update workflows.",
-    ],
-    visual: "shield",
-    visualCaption: "Security shield linked to endpoint devices and a compliance dashboard.",
-  },
-  {
-    slug: "jedai-monitoring-intelligence",
-    index: "02",
-    title: "JEDAI Monitoring Intelligence",
-    category: "Observability & Monitoring",
-    overview:
-      "A monitoring integration designed to collect and analyze application, infrastructure, database, and container health information.",
-    technologies: ["Grafana Alloy", "Docker", "PostgreSQL", "Microsoft Teams alerts"],
-    contributions: [
-      "Monitoring architecture and integration.",
-      "Application and database monitoring.",
-      "Docker log collection through Grafana Alloy.",
-      "Persistent log buffering.",
-      "Monitoring data ingestion.",
-      "PostgreSQL-backed monitoring storage.",
-      "Health status and operational dashboards.",
-      "Alerting and Teams notification integration.",
-      "Monitoring deployment automation.",
-    ],
-    visual: "observability",
-    visualCaption: "Observability command center with panels, container nodes and a database.",
-  },
-  {
-    slug: "aws-cloud-security-monitoring",
-    index: "03",
-    title: "AWS Cloud Security Monitoring",
-    category: "Cloud Security & Infrastructure",
-    overview:
-      "A cloud monitoring and security intelligence platform designed to collect AWS activity, analyze infrastructure information, and visualize security insights.",
-    technologies: ["AWS CloudTrail", "CloudWatch", "Python", "GeoIP", "PostgreSQL", "Grafana"],
-    contributions: [
-      "AWS CloudTrail log collection.",
-      "CloudWatch integration.",
-      "Python-based data pipelines.",
-      "GeoIP enrichment.",
-      "PostgreSQL data storage.",
-      "Grafana dashboards.",
-      "Cross-account AWS monitoring.",
-      "Cloud resource inventory.",
-      "Security analysis and investigation workflows.",
-    ],
-    visual: "cloud",
-    visualCaption: "Cloud environment with servers, a security boundary and data flows.",
-  },
-  {
-    slug: "private-rag-system",
-    index: "04",
-    title: "Private RAG System",
-    category: "AI & Backend Systems",
-    overview:
-      "A private retrieval-augmented generation system focused on retrieving relevant information from private knowledge sources.",
-    technologies: ["Retrieval-augmented generation", "Private knowledge sources", "Backend services"],
-    contributions: [
-      "Retrieval of relevant information from private knowledge sources.",
-      "Backend system design for a private, self-contained knowledge assistant.",
-    ],
-    visual: "rag",
-    visualCaption: "Knowledge engine with document nodes orbiting a central core.",
-  },
-];
+// Keep the existing public project URLs while enriching their source content.
+const projectMapping: Record<string, { slug: string; title: string; visual: ProjectVisual; caption: string }> = {
+  cape: { slug: "cape", title: "CAPE — Cloud Attack Path Analysis", visual: "graph", caption: "A connected infrastructure graph tracing network and identity attack paths." },
+  "nethra-endpoint": { slug: "nethra-endpoint-compliance", title: "Nethra Endpoint Compliance", visual: "shield", caption: "Security shield linked to endpoint devices and a compliance dashboard." },
+  "private-rag": { slug: "private-rag-system", title: "Private RAG System", visual: "rag", caption: "Knowledge engine with document nodes orbiting a central core." },
+  "supermarket-tally": { slug: "supermarket-tally", title: "Supermarket Tally", visual: "tally", caption: "Cash entries converge into a balanced reconciliation ledger." },
+  "aws-monitoring": { slug: "aws-cloud-security-monitoring", title: "AWS Cloud Security Monitoring", visual: "cloud", caption: "Cloud environment with servers, a security boundary and data flows." },
+  "nethra-rbac": { slug: "nethra-rbac", title: "Nethra RBAC", visual: "identity", caption: "A central identity gateway connects nine authorized applications." },
+  "jedai-monitoring": { slug: "jedai-monitoring-intelligence", title: "JEDAI Monitoring Intelligence", visual: "observability", caption: "Observability command center with panels, container nodes and a database." },
+};
+
+export const projects: Project[] = caseStudies.flatMap((study, i) => {
+  const mapping = projectMapping[study.slug];
+  if (!mapping) return [];
+  return [{
+    slug: mapping.slug,
+    index: String(i + 1).padStart(2, "0"),
+    title: mapping.title,
+    category: study.domain,
+    overview: study.description,
+    technologies: study.technologies,
+    contributions: study.individualContributions ?? study.contributions,
+    visual: mapping.visual,
+    visualCaption: mapping.caption,
+    caseStudy: study,
+  }];
+});
+
+export const results = [
+  { id: "audit", value: 60, metric: "~60%", label: "Less manual audit effort", project: "AWS Security Monitoring", detail: "Centralized CloudTrail and VPC Flow Logs across seven AWS accounts.", slug: "aws-cloud-security-monitoring" },
+  { id: "latency", value: 1, metric: "< 1s", label: "Local retrieval latency", project: "Private RAG System", detail: "Hybrid question-answering across internal repositories exceeding 200 pages.", slug: "private-rag-system" },
+  { id: "endpoints", value: 500, metric: "500", label: "Endpoints standardized", project: "Nethra Endpoint Compliance", detail: "Unified posture auditing across Windows, Linux and macOS.", slug: "nethra-endpoint-compliance" },
+  { id: "privacy", value: 100, metric: "100%", label: "On-premise data privacy", project: "Private RAG System", detail: "Embeddings and Ollama inference stay within the local network.", slug: "private-rag-system" },
+  { id: "apps", value: 9, metric: "9", label: "Applications, one identity", project: "Nethra RBAC", detail: "Microsoft Entra ID, delegated roles and centralized access auditing.", slug: "nethra-rbac" },
+  { id: "quality", value: 15, metric: "15 months", label: "Without major audit failures", project: "AquaSub Engineering", detail: "Structured quality verification in an engineering manufacturing environment.", slug: null },
+] as const;
 
 export type TimelineEntry = {
   phase: string;
@@ -217,6 +172,14 @@ export const timeline: TimelineEntry[] = [
     tags: ["Systems thinking", "Problem solving"],
   },
   {
+    phase: "Quality Engineering",
+    title: "R&D / Quality Control Engineer",
+    org: "AquaSub Engineering Pvt. Ltd.",
+    period: "March 2023 – May 2024",
+    description: "Contributed to research and development and quality control in an engineering manufacturing environment, maintaining 15 consecutive months without major inspection audit failures.",
+    tags: ["Research & Development", "Quality Control", "Verification"],
+  },
+  {
     phase: "Transition",
     title: "Moving into IT",
     org: "Self-driven transition",
@@ -231,7 +194,7 @@ export const timeline: TimelineEntry[] = [
     org: "Intuitive Objects Service Pvt. Ltd.",
     period: "Feb 2025 – Present",
     description:
-      "Building security and monitoring platforms: a private RAG system, AWS cloud security monitoring, the Nethra endpoint compliance platform, and JEDAI monitoring intelligence.",
+      "Building CAPE cloud attack path analysis, Nethra endpoint compliance and centralized identity management, private RAG retrieval, AWS security monitoring and JEDAI observability integration.",
     tags: ["Cloud Security", "Endpoint Compliance", "Observability", "Backend"],
   },
 ];

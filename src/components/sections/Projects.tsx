@@ -14,7 +14,7 @@ export function Projects() {
         index="03"
         label="Selected Work"
         title="Systems built to watch, protect and connect"
-        intro="Four production-grade platforms across endpoint security, observability, cloud monitoring and AI backend."
+        intro="Seven engineering projects spanning cloud attack paths, endpoint compliance, private AI, identity, observability and retail operations."
       />
 
       <div className="grid gap-8 md:grid-cols-2">
@@ -33,6 +33,7 @@ export function Projects() {
                 <ProjectScene visual={p.visual} />
               </SceneMount>
               <div className="p-7">
+                {p.caseStudy && <p className="mb-4 flex flex-wrap items-center gap-3 font-mono text-[11px] text-muted-foreground"><span className={p.caseStudy.status === "Completed" ? "text-success" : "text-cyan"}>{p.caseStudy.status}</span><span>{p.caseStudy.period}</span></p>}
                 <div className="mb-3 flex items-center justify-between">
                   <span className="label-mono text-cyan">
                     {p.index} — {p.category}

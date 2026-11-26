@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep owner-supplied case studies in `src/content/case-studies.ts` and adapt them through `src/content/portfolio.ts`; this preserves existing project URLs and separates source facts from presentation.
+- Project architecture diagrams render the case-study node/edge data with selectable nodes and reduced-motion-aware flow; this keeps diagrams consistent with each written system design.
