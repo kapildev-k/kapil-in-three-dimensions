@@ -9,10 +9,12 @@ export const profile = {
   name: "Kapildev K",
   shortName: "KAPILDEV K.",
   label: "Software Engineer",
-  title: "Software Engineer | Cloud Security | Monitoring & Observability | Backend Systems",
-  headline: ["Building Intelligent Systems.", "Securing Digital Infrastructure."],
+  title: "Software Engineer | Cloud Security | Backend Engineering",
+  headline: ["Engineering Systems.", "Securing Infrastructure.", "Building What Matters."],
+  positioning:
+    "I engineer software systems that protect infrastructure, enforce security, and deliver operational intelligence.",
   intro:
-    "I build practical software systems focused on cloud security, endpoint compliance, monitoring intelligence, backend engineering, and automation.",
+    "I build cloud security platforms, endpoint compliance systems, AI-powered applications, and monitoring infrastructure — transforming complex engineering challenges into practical, reliable solutions.",
   introLong:
     "My work spans graph-based attack path analysis, secure endpoint enrollment, private AI retrieval, cross-account AWS monitoring and centralized identity management.",
   story:
@@ -52,52 +54,13 @@ export type SkillCategory = {
 };
 
 export const skillCategories: SkillCategory[] = [
-  {
-    id: "backend",
-    name: "Backend & Programming",
-    short: "Backend",
-    color: "primary",
-    skills: ["Python", "FastAPI", "SQL", "Java", "REST APIs", "Backend Development", "Automation"],
-  },
-  {
-    id: "cloud",
-    name: "Cloud & Infrastructure",
-    short: "Cloud",
-    color: "cyan",
-    skills: ["AWS", "EC2", "VPC", "IAM", "S3", "EKS", "CloudWatch", "CloudTrail", "VPC Flow Logs", "Docker", "Linux", "Nginx"],
-  },
-  {
-    id: "data",
-    name: "Database & Visualization",
-    short: "Data",
-    color: "violet",
-    skills: ["PostgreSQL", "MySQL", "MongoDB", "Neo4j", "Apache AGE", "Graph Modeling", "Graph Traversal", "Grafana", "ChromaDB", "RAG", "BM25", "Embeddings", "Vector Search", "Ollama", "Docling"],
-  },
-  {
-    id: "security",
-    name: "Security & Monitoring",
-    short: "Security",
-    color: "success",
-    skills: [
-      "Endpoint Compliance",
-      "SIEM Concepts",
-      "Security Monitoring",
-      "Log Analysis",
-      "Threat Detection Concepts",
-      "RBAC",
-      "Microsoft Entra ID",
-      "OAuth 2.0",
-      "IAM Policy Analysis",
-      "Grafana Alloy",
-    ],
-  },
-  {
-    id: "frontend",
-    name: "Frontend",
-    short: "Frontend",
-    color: "warm",
-    skills: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Capacitor"],
-  },
+  { id: "backend", name: "Backend Engineering", short: "Backend", color: "primary", skills: ["Python", "FastAPI", "REST APIs", "SQL", "Java", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Automation"] },
+  { id: "cloud", name: "Cloud & Infrastructure", short: "Cloud", color: "cyan", skills: ["AWS", "EC2", "ECS", "EKS", "VPC", "S3", "IAM", "CloudTrail", "VPC Flow Logs", "Docker", "Linux", "Nginx"] },
+  { id: "security", name: "Security Engineering", short: "Security", color: "success", skills: ["Cloud Security", "Endpoint Compliance", "IAM Policy Analysis", "RBAC", "Microsoft Entra ID", "OAuth 2.0", "Security Monitoring", "Log Analysis", "SIEM Concepts"] },
+  { id: "ai", name: "AI Engineering", short: "AI", color: "violet", skills: ["RAG", "Embeddings", "Vector Search", "BM25", "ChromaDB", "Ollama", "Docling", "LLM Integration"] },
+  { id: "observability", name: "Monitoring & Observability", short: "Observability", color: "cyan", skills: ["Grafana", "Grafana Alloy", "OpenTelemetry", "Prometheus", "CloudWatch"] },
+  { id: "data-graph", name: "Graph & Data Modeling", short: "Graph", color: "violet", skills: ["Neo4j", "Apache AGE", "Graph Modeling", "Graph Traversal"] },
+  { id: "frontend", name: "Frontend", short: "Frontend", color: "warm", skills: ["React", "TypeScript", "Next.js", "Tailwind CSS", "JavaScript", "HTML", "CSS", "Capacitor"] },
 ];
 
 export type ProjectVisual = "shield" | "observability" | "cloud" | "rag" | "graph" | "identity" | "tally";
@@ -189,12 +152,21 @@ export const timeline: TimelineEntry[] = [
     tags: ["Python", "Linux", "Backend"],
   },
   {
-    phase: "Software Engineering",
+    phase: "Internship",
+    title: "Research Intern — Software Engineering",
+    org: "Intuitive Objects Service Pvt. Ltd.",
+    period: "Feb 2025 – Oct 2025",
+    description:
+      "Started on production engineering work: AWS cloud security monitoring across seven accounts, centralizing CloudTrail and VPC Flow Logs, plus backend and automation tasks.",
+    tags: ["AWS", "Security Monitoring", "Python"],
+  },
+  {
+    phase: "Promotion",
     title: "Junior Software Engineer",
     org: "Intuitive Objects Service Pvt. Ltd.",
-    period: "Feb 2025 – Present",
+    period: "Nov 2025 – Present",
     description:
-      "Building CAPE cloud attack path analysis, Nethra endpoint compliance and centralized identity management, private RAG retrieval, AWS security monitoring and JEDAI observability integration.",
+      "Promoted after the internship. Building CAPE cloud attack path analysis, Nethra endpoint compliance and centralized identity management, private RAG retrieval and JEDAI observability integration.",
     tags: ["Cloud Security", "Endpoint Compliance", "Observability", "Backend"],
   },
 ];

@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import { contact, getProject, projects, results, timeline } from "@/content/portfolio";
 
 describe("Portfolio content", () => {
-  it("shows the current role at Intuitive Objects Service Pvt. Ltd.", () => {
+  it("shows the internship then promotion to the current role at Intuitive Objects Service Pvt. Ltd.", () => {
     const current = timeline.find((e) => e.period.includes("Present"));
     expect(current?.org).toBe("Intuitive Objects Service Pvt. Ltd.");
     expect(current?.title).toBe("Junior Software Engineer");
-    expect(current?.period).toBe("Feb 2025 – Present");
+    expect(current?.period).toBe("Nov 2025 – Present");
+    const intern = timeline.find((e) => e.title.startsWith("Research Intern"));
+    expect(intern?.period).toBe("Feb 2025 – Oct 2025");
   });
 
   it("uses the real contact channels", () => {
