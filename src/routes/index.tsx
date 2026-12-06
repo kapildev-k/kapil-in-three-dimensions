@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AmbientParticles } from "@/components/site/AmbientParticles";
-import { BootLoader } from "@/components/site/BootLoader";
-import { CustomCursor } from "@/components/site/CustomCursor";
+import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
@@ -15,17 +13,20 @@ import { Results } from "@/components/sections/Results";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Kapildev K — Software Engineer | Cloud Security & Monitoring" },
+      { title: "Kapildev K — Software Engineer | Cloud Security | Backend Engineering" },
       {
         name: "description",
         content:
-          "Portfolio of Kapildev K: cloud security, endpoint compliance, monitoring intelligence and backend systems, engineered in three dimensions.",
+          "Portfolio of Kapildev K: cloud security, endpoint compliance, monitoring intelligence and backend systems, with real project architecture and engineering case studies.",
       },
-      { property: "og:title", content: "Kapildev K — Software Engineer | Cloud Security & Monitoring" },
+      {
+        property: "og:title",
+        content: "Kapildev K — Software Engineer | Cloud Security | Backend Engineering",
+      },
       {
         property: "og:description",
         content:
-          "Portfolio of Kapildev K: cloud security, endpoint compliance, monitoring intelligence and backend systems, engineered in three dimensions.",
+          "Portfolio of Kapildev K: cloud security, endpoint compliance, monitoring intelligence and backend systems, with real project architecture and engineering case studies.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -37,9 +38,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <main className="relative">
-      <BootLoader />
-      <CustomCursor />
-      <AmbientParticles />
+      <ScrollProgress />
       <Navbar />
       <Hero />
       <About />

@@ -54,16 +54,111 @@ export type SkillCategory = {
 };
 
 export const skillCategories: SkillCategory[] = [
-  { id: "backend", name: "Backend Engineering", short: "Backend", color: "primary", skills: ["Python", "FastAPI", "REST APIs", "SQL", "Java", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Automation"] },
-  { id: "cloud", name: "Cloud & Infrastructure", short: "Cloud", color: "cyan", skills: ["AWS", "EC2", "ECS", "EKS", "VPC", "S3", "IAM", "CloudTrail", "VPC Flow Logs", "Docker", "Linux", "Nginx"] },
-  { id: "security", name: "Security Engineering", short: "Security", color: "success", skills: ["Cloud Security", "Endpoint Compliance", "IAM Policy Analysis", "RBAC", "Microsoft Entra ID", "OAuth 2.0", "Security Monitoring", "Log Analysis", "SIEM Concepts"] },
-  { id: "ai", name: "AI Engineering", short: "AI", color: "violet", skills: ["RAG", "Embeddings", "Vector Search", "BM25", "ChromaDB", "Ollama", "Docling", "LLM Integration"] },
-  { id: "observability", name: "Monitoring & Observability", short: "Observability", color: "cyan", skills: ["Grafana", "Grafana Alloy", "OpenTelemetry", "Prometheus", "CloudWatch"] },
-  { id: "data-graph", name: "Graph & Data Modeling", short: "Graph", color: "violet", skills: ["Neo4j", "Apache AGE", "Graph Modeling", "Graph Traversal"] },
-  { id: "frontend", name: "Frontend", short: "Frontend", color: "warm", skills: ["React", "TypeScript", "Next.js", "Tailwind CSS", "JavaScript", "HTML", "CSS", "Capacitor"] },
+  {
+    id: "backend",
+    name: "Backend Engineering",
+    short: "Backend",
+    color: "primary",
+    skills: [
+      "Python",
+      "FastAPI",
+      "REST APIs",
+      "SQL",
+      "Java",
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Redis",
+      "Automation",
+    ],
+  },
+  {
+    id: "cloud",
+    name: "Cloud & Infrastructure",
+    short: "Cloud",
+    color: "cyan",
+    skills: [
+      "AWS",
+      "EC2",
+      "ECS",
+      "EKS",
+      "VPC",
+      "S3",
+      "IAM",
+      "CloudTrail",
+      "VPC Flow Logs",
+      "Docker",
+      "Linux",
+      "Nginx",
+    ],
+  },
+  {
+    id: "security",
+    name: "Security Engineering",
+    short: "Security",
+    color: "success",
+    skills: [
+      "Cloud Security",
+      "Endpoint Compliance",
+      "IAM Policy Analysis",
+      "RBAC",
+      "Microsoft Entra ID",
+      "OAuth 2.0",
+      "Security Monitoring",
+      "Log Analysis",
+      "SIEM Concepts",
+    ],
+  },
+  {
+    id: "ai",
+    name: "AI Engineering",
+    short: "AI",
+    color: "violet",
+    skills: [
+      "RAG",
+      "Embeddings",
+      "Vector Search",
+      "BM25",
+      "ChromaDB",
+      "Ollama",
+      "Docling",
+      "LLM Integration",
+    ],
+  },
+  {
+    id: "observability",
+    name: "Monitoring & Observability",
+    short: "Observability",
+    color: "cyan",
+    skills: ["Grafana", "Grafana Alloy", "OpenTelemetry", "Prometheus", "CloudWatch"],
+  },
+  {
+    id: "data-graph",
+    name: "Graph & Data Modeling",
+    short: "Graph",
+    color: "violet",
+    skills: ["Neo4j", "Apache AGE", "Graph Modeling", "Graph Traversal"],
+  },
+  {
+    id: "frontend",
+    name: "Frontend",
+    short: "Frontend",
+    color: "warm",
+    skills: [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "Tailwind CSS",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Capacitor",
+    ],
+  },
 ];
 
-export type ProjectVisual = "shield" | "observability" | "cloud" | "rag" | "graph" | "identity" | "tally";
+export type ProjectVisual =
+  "shield" | "observability" | "cloud" | "rag" | "graph" | "identity" | "tally";
 
 export type Project = {
   slug: string;
@@ -76,43 +171,146 @@ export type Project = {
   visual: ProjectVisual;
   visualCaption: string;
   caseStudy?: CaseStudy;
+  objectives: string[];
+  decisions: string[];
+  securityReliability: string[];
 };
 
 // Keep the existing public project URLs while enriching their source content.
-const projectMapping: Record<string, { slug: string; title: string; visual: ProjectVisual; caption: string }> = {
-  cape: { slug: "cape", title: "CAPE — Cloud Attack Path Analysis", visual: "graph", caption: "A connected infrastructure graph tracing network and identity attack paths." },
-  "nethra-endpoint": { slug: "nethra-endpoint-compliance", title: "Nethra Endpoint Compliance", visual: "shield", caption: "Security shield linked to endpoint devices and a compliance dashboard." },
-  "private-rag": { slug: "private-rag-system", title: "Private RAG System", visual: "rag", caption: "Knowledge engine with document nodes orbiting a central core." },
-  "supermarket-tally": { slug: "supermarket-tally", title: "Supermarket Tally", visual: "tally", caption: "Cash entries converge into a balanced reconciliation ledger." },
-  "aws-monitoring": { slug: "aws-cloud-security-monitoring", title: "AWS Cloud Security Monitoring", visual: "cloud", caption: "Cloud environment with servers, a security boundary and data flows." },
-  "nethra-rbac": { slug: "nethra-rbac", title: "Nethra RBAC", visual: "identity", caption: "A central identity gateway connects nine authorized applications." },
-  "jedai-monitoring": { slug: "jedai-monitoring-intelligence", title: "JEDAI Monitoring Intelligence", visual: "observability", caption: "Observability command center with panels, container nodes and a database." },
+const projectMapping: Record<
+  string,
+  { slug: string; title: string; visual: ProjectVisual; caption: string }
+> = {
+  cape: {
+    slug: "cape",
+    title: "CAPE — Cloud Attack Path Analysis",
+    visual: "graph",
+    caption: "A connected infrastructure graph tracing network and identity attack paths.",
+  },
+  "nethra-endpoint": {
+    slug: "nethra-endpoint-compliance",
+    title: "Nethra Endpoint Compliance",
+    visual: "shield",
+    caption: "Security shield linked to endpoint devices and a compliance dashboard.",
+  },
+  "private-rag": {
+    slug: "private-rag-system",
+    title: "Private RAG System",
+    visual: "rag",
+    caption: "Knowledge engine with document nodes orbiting a central core.",
+  },
+  "supermarket-tally": {
+    slug: "supermarket-tally",
+    title: "Supermarket Tally",
+    visual: "tally",
+    caption: "Cash entries converge into a balanced reconciliation ledger.",
+  },
+  "aws-monitoring": {
+    slug: "aws-cloud-security-monitoring",
+    title: "AWS Cloud Security Monitoring",
+    visual: "cloud",
+    caption: "Cloud environment with servers, a security boundary and data flows.",
+  },
+  "nethra-rbac": {
+    slug: "nethra-rbac",
+    title: "Nethra RBAC",
+    visual: "identity",
+    caption: "A central identity gateway connects nine authorized applications.",
+  },
+  "jedai-monitoring": {
+    slug: "jedai-monitoring-intelligence",
+    title: "JEDAI Monitoring Intelligence",
+    visual: "observability",
+    caption: "Observability command center with panels, container nodes and a database.",
+  },
 };
 
 export const projects: Project[] = caseStudies.flatMap((study, i) => {
   const mapping = projectMapping[study.slug];
   if (!mapping) return [];
-  return [{
-    slug: mapping.slug,
-    index: String(i + 1).padStart(2, "0"),
-    title: mapping.title,
-    category: study.domain,
-    overview: study.description,
-    technologies: study.technologies,
-    contributions: study.individualContributions ?? study.contributions,
-    visual: mapping.visual,
-    visualCaption: mapping.caption,
-    caseStudy: study,
-  }];
+  return [
+    {
+      slug: mapping.slug,
+      index: String(i + 1).padStart(2, "0"),
+      title: mapping.title,
+      category: study.domain,
+      overview: study.description,
+      technologies: study.technologies,
+      contributions: study.individualContributions ?? study.contributions,
+      visual: mapping.visual,
+      visualCaption: mapping.caption,
+      caseStudy: study,
+      objectives: study.contributions.slice(0, 3),
+      decisions: study.technicalImplementation.filter((item) =>
+        /Graph Storage|AttackerState|Hybrid Indexing|Rank Fusion|Local Inference|Capacitor|Database Schema|Claims Transformation|Reverse Proxy|Alloy Benchmark|Server Policy Evaluator/.test(
+          item,
+        ),
+      ),
+      securityReliability: [...study.technicalImplementation, ...study.contributions].filter(
+        (item) =>
+          /least-privilege|Redaction|RBAC Filter|Role-Based Authorization|Release Verification|Enrollment Pipeline|Audit Engine|DLQ|rate limiting|exception|tamper|signed tokens|transaction locks|session tokens/i.test(
+            item,
+          ),
+      ),
+    },
+  ];
 });
 
 export const results = [
-  { id: "audit", value: 60, metric: "~60%", label: "Less manual audit effort", project: "AWS Security Monitoring", detail: "Centralized CloudTrail and VPC Flow Logs across seven AWS accounts.", slug: "aws-cloud-security-monitoring" },
-  { id: "latency", value: 1, metric: "< 1s", label: "Local retrieval latency", project: "Private RAG System", detail: "Hybrid question-answering across internal repositories exceeding 200 pages.", slug: "private-rag-system" },
-  { id: "endpoints", value: 500, metric: "500", label: "Endpoints standardized", project: "Nethra Endpoint Compliance", detail: "Unified posture auditing across Windows, Linux and macOS.", slug: "nethra-endpoint-compliance" },
-  { id: "privacy", value: 100, metric: "100%", label: "On-premise data privacy", project: "Private RAG System", detail: "Embeddings and Ollama inference stay within the local network.", slug: "private-rag-system" },
-  { id: "apps", value: 9, metric: "9", label: "Applications, one identity", project: "Nethra RBAC", detail: "Microsoft Entra ID, delegated roles and centralized access auditing.", slug: "nethra-rbac" },
-  { id: "quality", value: 15, metric: "15 months", label: "Without major audit failures", project: "AquaSub Engineering", detail: "Structured quality verification in an engineering manufacturing environment.", slug: null },
+  {
+    id: "audit",
+    value: 60,
+    metric: "~60%",
+    label: "Less manual audit effort",
+    project: "AWS Security Monitoring",
+    detail: "Centralized CloudTrail and VPC Flow Logs across seven AWS accounts.",
+    slug: "aws-cloud-security-monitoring",
+  },
+  {
+    id: "latency",
+    value: 1,
+    metric: "< 1s",
+    label: "Local retrieval latency",
+    project: "Private RAG System",
+    detail: "Hybrid question-answering across internal repositories exceeding 200 pages.",
+    slug: "private-rag-system",
+  },
+  {
+    id: "endpoints",
+    value: 500,
+    metric: "500",
+    label: "Endpoints standardized",
+    project: "Nethra Endpoint Compliance",
+    detail: "Unified posture auditing across Windows, Linux and macOS.",
+    slug: "nethra-endpoint-compliance",
+  },
+  {
+    id: "privacy",
+    value: 100,
+    metric: "100%",
+    label: "On-premise data privacy",
+    project: "Private RAG System",
+    detail: "Embeddings and Ollama inference stay within the local network.",
+    slug: "private-rag-system",
+  },
+  {
+    id: "apps",
+    value: 9,
+    metric: "9",
+    label: "Applications, one identity",
+    project: "Nethra RBAC",
+    detail: "Microsoft Entra ID, delegated roles and centralized access auditing.",
+    slug: "nethra-rbac",
+  },
+  {
+    id: "quality",
+    value: 15,
+    metric: "15 months",
+    label: "Without major audit failures",
+    project: "AquaSub Engineering",
+    detail: "Structured quality verification in an engineering manufacturing environment.",
+    slug: null,
+  },
 ] as const;
 
 export type TimelineEntry = {
@@ -139,7 +337,8 @@ export const timeline: TimelineEntry[] = [
     title: "R&D / Quality Control Engineer",
     org: "AquaSub Engineering Pvt. Ltd.",
     period: "March 2023 – May 2024",
-    description: "Contributed to research and development and quality control in an engineering manufacturing environment, maintaining 15 consecutive months without major inspection audit failures.",
+    description:
+      "Contributed to research and development and quality control in an engineering manufacturing environment, maintaining 15 consecutive months without major inspection audit failures.",
     tags: ["Research & Development", "Quality Control", "Verification"],
   },
   {

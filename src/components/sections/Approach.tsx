@@ -13,7 +13,7 @@ const ICONS = {
 
 export function Approach() {
   return (
-    <section id="approach" className="relative mx-auto max-w-6xl px-6 py-28 md:py-36">
+    <section id="approach" className="relative mx-auto max-w-6xl px-6 py-20 md:py-24">
       <SectionHeading
         index="05"
         label="Approach"
@@ -28,7 +28,7 @@ export function Approach() {
             <Reveal key={step.step} delay={i * 0.1}>
               <article
                 onPointerMove={trackSpotlight}
-                className="glass hover-light group relative h-full overflow-hidden rounded-2xl p-7"
+                className="glass hover-light group relative h-full overflow-hidden rounded-lg p-7"
               >
                 <span className="label-mono text-muted-foreground">{step.step}</span>
                 <div className="float-y my-6 inline-flex rounded-xl border border-border bg-surface p-3.5 text-cyan transition-colors group-hover:text-violet">

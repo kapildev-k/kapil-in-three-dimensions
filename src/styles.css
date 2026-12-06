@@ -105,7 +105,12 @@
   --sidebar-ring: oklch(0.84 0.14 205);
 
   --gradient-accent: linear-gradient(120deg, var(--primary), var(--cyan) 55%, var(--violet));
-  --gradient-text: linear-gradient(100deg, var(--foreground) 10%, var(--cyan) 55%, var(--violet) 95%);
+  --gradient-text: linear-gradient(
+    100deg,
+    var(--foreground) 10%,
+    var(--cyan) 55%,
+    var(--violet) 95%
+  );
   --gradient-surface: linear-gradient(
     160deg,
     oklch(0.24 0.045 262 / 0.55),
@@ -118,7 +123,8 @@
     oklch(0.66 0.2 295 / 0.45),
     transparent
   );
-  --shadow-glow: 0 0 0 1px oklch(0.84 0.14 205 / 0.25), 0 10px 40px -8px oklch(0.68 0.19 255 / 0.55);
+  --shadow-glow:
+    0 0 0 1px oklch(0.84 0.14 205 / 0.25), 0 10px 40px -8px oklch(0.68 0.19 255 / 0.55);
   --shadow-card: 0 30px 60px -30px oklch(0.05 0.02 262 / 0.9), inset 0 1px 0 oklch(1 0 0 / 0.06);
   --shadow-lift: 0 40px 80px -30px oklch(0.68 0.19 255 / 0.35), inset 0 1px 0 oklch(1 0 0 / 0.08);
 }
@@ -144,7 +150,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
   section[id] {
     scroll-margin-top: 5rem;
@@ -255,7 +261,7 @@
 @utility label-mono {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -357,6 +363,46 @@
 
 @utility arch-flow {
   animation: arch-dash 1.6s linear infinite;
-  @media (prefers-reduced-motion: reduce) { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
-@keyframes arch-dash { to { stroke-dashoffset: -12; } }
+@keyframes arch-dash {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+/* Readable full-bleed network opening, without graphics crossing the text. */
+:root {
+  --gradient-hero-veil: linear-gradient(
+    90deg,
+    var(--background) 0%,
+    oklch(0.145 0.018 262 / 0.92) 38%,
+    oklch(0.145 0.018 262 / 0.25) 100%
+  );
+}
+.hero-veil {
+  background: var(--gradient-hero-veil);
+}
+.hero-stage {
+  min-height: min(760px, 92svh);
+}
+.hero-headline {
+  font-size: 56px;
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+@media (max-width: 767px) {
+  .hero-stage {
+    min-height: 0;
+  }
+  .hero-headline {
+    font-size: 38px;
+  }
+}
+@media (max-width: 420px) {
+  .hero-headline {
+    font-size: 30px;
+  }
+}

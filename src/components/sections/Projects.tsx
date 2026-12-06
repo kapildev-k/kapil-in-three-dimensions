@@ -1,15 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/content/portfolio";
-import { SceneMount } from "@/components/site/SceneMount";
+import { ArchitecturePreview } from "@/components/site/ArchitecturePreview";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
 import { trackSpotlight } from "@/components/site/spotlight";
-import { ProjectScene } from "@/components/three/lazy";
 
 export function Projects() {
   return (
-    <section id="work" className="relative mx-auto max-w-6xl px-6 py-28 md:py-36">
+    <section id="work" className="relative mx-auto max-w-6xl px-6 py-20 md:py-24">
       <SectionHeading
         index="03"
         label="Selected Work"
@@ -24,16 +23,22 @@ export function Projects() {
               to="/work/$slug"
               params={{ slug: p.slug }}
               onPointerMove={trackSpotlight}
-              className="glass hover-light group block overflow-hidden rounded-3xl transition-transform duration-500 hover:-translate-y-1.5"
+              className="glass hover-light group block overflow-hidden rounded-lg transition-transform duration-500 hover:-translate-y-1.5"
             >
-              <SceneMount
-                label={p.visualCaption}
-                className="h-64 border-b border-border md:h-72"
-              >
-                <ProjectScene visual={p.visual} />
-              </SceneMount>
-              <div className="p-7">
-                {p.caseStudy && <p className="mb-4 flex flex-wrap items-center gap-3 font-mono text-[11px] text-muted-foreground"><span className={p.caseStudy.status === "Completed" ? "text-success" : "text-cyan"}>{p.caseStudy.status}</span><span>{p.caseStudy.period}</span></p>}
+              <div className="aspect-[400/220] border-b border-border bg-surface/50 p-3">
+                {p.caseStudy && <ArchitecturePreview study={p.caseStudy} />}
+              </div>
+              <div className="p-5 sm:p-7">
+                {p.caseStudy && (
+                  <p className="mb-4 flex flex-wrap items-center gap-3 font-mono text-[11px] text-muted-foreground">
+                    <span
+                      className={p.caseStudy.status === "Completed" ? "text-success" : "text-cyan"}
+                    >
+                      {p.caseStudy.status}
+                    </span>
+                    <span>{p.caseStudy.period}</span>
+                  </p>
+                )}
                 <div className="mb-3 flex items-center justify-between">
                   <span className="label-mono text-cyan">
                     {p.index} — {p.category}
@@ -52,6 +57,10 @@ export function Projects() {
                     </span>
                   ))}
                 </div>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-cyan">
+                  View Case Study
+                  <ArrowUpRight className="size-4" />
+                </span>
               </div>
             </Link>
           </Reveal>
