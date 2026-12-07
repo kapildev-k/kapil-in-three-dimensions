@@ -40,11 +40,7 @@ export function Hero() {
             </motion.span>
           ))}
         </h1>
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.35 }}
-        >
+        <div>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
             {profile.intro}
           </p>
@@ -100,12 +96,8 @@ export function Hero() {
               Junior Software Engineer
             </span>
           </div>
-        </motion.div>
-        <a
-          href="#about"
-          aria-label="Scroll to About"
-          className="mt-7 inline-flex items-center gap-3 text-cyan"
-        >
+        </div>
+        <a href="#about" className="mt-7 inline-flex items-center gap-3 text-cyan">
           <ArrowDown className="size-4" />
           <span className="font-mono text-[10px] uppercase">Engineering beyond the interface</span>
         </a>

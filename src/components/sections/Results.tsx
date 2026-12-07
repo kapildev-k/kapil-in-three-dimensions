@@ -12,6 +12,7 @@ export function Results() {
           index="Impact"
           label="Engineering outcomes"
           title="Beyond the implementation"
+          intro="Every figure is owner-confirmed, with its source project or work history shown alongside it."
         />
         <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((result, i) => (

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { FileDown, Menu, X } from "lucide-react";
+import { FileDown, Github, Linkedin, Menu, X } from "lucide-react";
 import { contact, navItems, profile } from "@/content/portfolio";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -47,6 +47,17 @@ export function Navbar() {
           ))}
         </div>
         <div className="flex items-center gap-2">
+          <Button asChild variant="ghost" size="icon" className="hidden md:inline-flex">
+            <a
+              href={contact.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub profile"
+              title="GitHub profile"
+            >
+              <Github />
+            </a>
+          </Button>
           <Button asChild variant="glass" size="sm">
             <a href={contact.resumeUrl} target="_blank" rel="noreferrer" download>
               <FileDown className="text-cyan" />
@@ -92,6 +103,20 @@ export function Navbar() {
                 Download Resume
               </a>
             </Button>
+            <div className="mt-2 flex gap-2 border-t border-border pt-4">
+              <Button asChild variant="ghost" className="flex-1 justify-start">
+                <a href={contact.github} target="_blank" rel="noreferrer">
+                  <Github className="text-cyan" />
+                  GitHub
+                </a>
+              </Button>
+              <Button asChild variant="ghost" className="flex-1 justify-start">
+                <a href={contact.linkedin} target="_blank" rel="noreferrer">
+                  <Linkedin className="text-cyan" />
+                  LinkedIn
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       )}
