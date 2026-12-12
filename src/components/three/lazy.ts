@@ -6,3 +6,4 @@ export const AboutSculpture = lazy(() => import("./AboutSculpture"));
 export const SkillsOrbit = lazy(() => import("./SkillsOrbit"));
 export const ProjectScene = lazy(() => import("./ProjectScene"));
 export const ContactSphere = lazy(() => import("./ContactSphere"));
+export const PortfolioNetwork = lazy(() => import("./PortfolioNetwork"));

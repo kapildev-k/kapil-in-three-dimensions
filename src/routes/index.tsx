@@ -9,6 +9,7 @@ import { Journey } from "@/components/sections/Journey";
 import { Approach } from "@/components/sections/Approach";
 import { Contact } from "@/components/sections/Contact";
 import { Results } from "@/components/sections/Results";
+import { BootLoader } from "@/components/site/BootLoader";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <main className="relative">
+      <BootLoader />
       <ScrollProgress />
       <Navbar />
       <Hero />

@@ -1,6 +1,5 @@
 import { ArrowUpRight, FileDown, Github, Linkedin, Mail } from "lucide-react";
 import { contact, profile } from "@/content/portfolio";
-import { NetworkCanvas } from "@/components/site/NetworkCanvas";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Reveal } from "@/components/site/Reveal";
@@ -9,11 +8,6 @@ import { Magnetic } from "@/components/site/Magnetic";
 export function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden py-20 md:py-24">
-      <NetworkCanvas
-        density={22}
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-30"
-      />
-
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <SectionHeading
           index="06"

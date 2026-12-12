@@ -34,5 +34,5 @@ use the editor.
 - Keep owner-supplied case studies in `src/content/case-studies.ts` and adapt them through `src/content/portfolio.ts`; this preserves existing project URLs and separates source facts from presentation.
 - Project architecture diagrams render the case-study node/edge data with selectable nodes and reduced-motion-aware flow; this keeps diagrams consistent with each written system design.
 
-- Use browser-safe 2D canvas topology and case-study SVG previews for portfolio presentation, not WebGL scenes; this keeps navigation reliable and mobile rendering lightweight.
+- Use lazy-loaded React Three Fiber enhancements for the network story and architecture flows, with browser-safe 2D canvas or selectable SVG fallbacks on mobile, reduced motion and WebGL failure; this keeps the immersive desktop experience without sacrificing navigation or accessibility.
 - Render only evidence-backed case-study sections through the portfolio adapter; omit screenshots, personal learning claims and project links when no owner source exists.

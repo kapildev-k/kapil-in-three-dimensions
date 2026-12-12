@@ -1,16 +1,25 @@
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight, FileDown, Github, Linkedin, Mail } from "lucide-react";
 import { contact, profile } from "@/content/portfolio";
-import { NetworkCanvas } from "@/components/site/NetworkCanvas";
 import { Button } from "@/components/ui/button";
 
 export function Hero() {
   const reduced = useReducedMotion();
   return (
     <section className="hero-stage relative isolate overflow-hidden border-b border-border">
-      <NetworkCanvas className="absolute inset-0 h-full w-full opacity-70" />
       <div className="hero-veil pointer-events-none absolute inset-0" aria-hidden />
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-12 pt-28 md:pb-16 md:pt-36">
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1.5 font-mono text-xs text-success"
+        >
+          <span className="relative flex size-2">
+            <span className="ping-ring absolute inline-flex size-full rounded-full bg-success" />
+            <span className="relative inline-flex size-2 rounded-full bg-success" />
+          </span>
+          Open to work
+        </motion.div>
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -24,7 +33,7 @@ export function Hero() {
           />
           <div className="min-w-0">
             <p className="mb-2 text-lg font-semibold">{profile.name}</p>
-            <p className="font-mono text-xs leading-relaxed text-cyan">{profile.title}</p>
+            <p className="font-mono text-xs leading-relaxed text-cyan">Junior Software Engineer</p>
           </div>
         </motion.div>
         <h1 className="hero-headline max-w-4xl font-semibold">
@@ -42,7 +51,7 @@ export function Hero() {
         </h1>
         <div>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            {profile.intro}
+            I engineer systems that monitor, protect, connect, and improve digital infrastructure.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button
@@ -52,7 +61,7 @@ export function Hero() {
               className="h-auto min-h-11 whitespace-normal px-5 py-3"
             >
               <a href="#work">
-                Explore My Engineering Work
+                View Projects
                 <ArrowUpRight />
               </a>
             </Button>
@@ -65,7 +74,7 @@ export function Hero() {
             <Button asChild variant="ghost" size="lg" className="px-4">
               <a href="#contact">
                 <Mail />
-                Get In Touch
+                Contact Me
               </a>
             </Button>
           </div>
@@ -93,7 +102,7 @@ export function Hero() {
               </a>
             </Button>
             <span className="ml-3 border-l border-border pl-4 font-mono text-[11px] text-muted-foreground">
-              Junior Software Engineer
+              Backend / Cloud Security / Full-stack roles
             </span>
           </div>
         </div>

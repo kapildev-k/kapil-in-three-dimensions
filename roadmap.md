@@ -9,7 +9,7 @@
 - [x] Improve case-study readability, section navigation, career progression and recruiter links
 - [x] Verify tests, all project navigation, diagrams, downloads and desktop/mobile layouts
 - [x] Audit accessibility, SEO and development-preview performance
-- [ ] Phase 1: build and verify the 3D hero, recruiter summary, sticky actions, loading, Lenis and cursor
+- [x] Phase 1: build and verify the 3D hero, recruiter summary, sticky actions, loading, Lenis and cursor
 - [ ] Phase 2: build and verify scroll-driven camera stages and evidence-backed floating skill nodes
 - [ ] Phase 3: build and verify project tilt cards, 3D architecture and Replay flow
 - [ ] Run final content tests and desktop/mobile/reduced-motion regression checks
