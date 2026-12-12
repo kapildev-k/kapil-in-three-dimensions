@@ -9,9 +9,8 @@
 - [x] Improve case-study readability, section navigation, career progression and recruiter links
 - [x] Verify tests, all project navigation, diagrams, downloads and desktop/mobile layouts
 - [x] Audit accessibility, SEO and development-preview performance
-- [ ] Build the lazy-loaded 3D network hero and section-aware scroll story
-- [ ] Add skill evidence explorer, project tilt cards and replayable 3D architecture flows
-- [ ] Add recruiter summary, availability badge and complete sticky contact actions
-- [ ] Add smooth scrolling, loading/reveal polish and reduced-motion/mobile fallbacks
-- [ ] Verify 3D rendering, interactions, tests and desktop/mobile layouts
+- [ ] Phase 1: build and verify the 3D hero, recruiter summary, sticky actions, loading, Lenis and cursor
+- [ ] Phase 2: build and verify scroll-driven camera stages and evidence-backed floating skill nodes
+- [ ] Phase 3: build and verify project tilt cards, 3D architecture and Replay flow
+- [ ] Run final content tests and desktop/mobile/reduced-motion regression checks
 - [ ] Add real application screenshots when owner-supplied images are available
