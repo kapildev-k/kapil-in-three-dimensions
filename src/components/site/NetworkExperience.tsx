@@ -1,14 +1,9 @@
 import { ClientOnly } from "@tanstack/react-router";
-import {
-  Component,
-  Suspense,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { Suspense, useEffect, useState } from "react";
 import { PortfolioNetwork } from "@/components/three/lazy";
 import { NetworkCanvas } from "@/components/site/NetworkCanvas";
 import type { StoryStage } from "@/content/scene";
+import { SceneBoundary } from "@/components/site/SceneBoundary";
 import { cn } from "@/lib/utils";
 
 export function NetworkExperience({
@@ -61,14 +56,4 @@ export function NetworkExperience({
       )}
     </div>
   );
-}
-
-class SceneBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
-  override state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  override render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
-  }
 }

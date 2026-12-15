@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import { useSafeReducedMotion } from "@/hooks/use-safe-reduced-motion";
 import { ArrowRight, Pause, Play, RotateCcw, Maximize2 } from "lucide-react";
 import type { CaseStudy } from "@/content/case-studies";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,7 @@ export function ArchitectureDiagram({ study }: { study: CaseStudy }) {
 function ArchitecturePanel({ study }: { study: CaseStudy }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const prefix = useId().replace(/:/g, "");
   const nodes = study.architectureNodes;
   const maxX = Math.max(...nodes.map((n) => n.x)) + 220;

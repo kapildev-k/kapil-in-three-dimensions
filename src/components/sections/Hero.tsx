@@ -1,10 +1,11 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useSafeReducedMotion } from "@/hooks/use-safe-reduced-motion";
 import { ArrowDown, ArrowUpRight, FileDown, Github, Linkedin, Mail } from "lucide-react";
 import { contact, profile } from "@/content/portfolio";
 import { Button } from "@/components/ui/button";
 
 export function Hero() {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   return (
     <section className="hero-stage relative isolate overflow-hidden border-b border-border">
       <div className="hero-veil pointer-events-none absolute inset-0" aria-hidden />
@@ -43,6 +44,7 @@ export function Hero() {
               className={`block ${i === 1 ? "text-cyan" : i === 2 ? "text-muted-foreground" : "text-foreground"}`}
               initial={reduced ? false : { opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
+              style={reduced ? { opacity: 1, transform: "none" } : undefined}
               transition={{ duration: 0.65, delay: i * 0.12 }}
             >
               {line}

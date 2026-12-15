@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { attackPath, cameraViews, networkNodes, stageGroups } from "@/content/scene";
 import { getSkillEvidence } from "@/content/skill-evidence";
+import { getLayeredArchitecture } from "@/content/architecture-flow";
+import { projects } from "@/content/portfolio";
 
 describe("Portfolio 3D scene data", () => {
   it("contains exactly 25 unique technology nodes", () => {
@@ -37,5 +39,16 @@ describe("Portfolio 3D scene data", () => {
     const evidence = getSkillEvidence("TypeScript");
     expect(evidence.projects).toHaveLength(0);
     expect(evidence.description).toContain("No specific project implementation is claimed");
+  });
+
+  it("places every real architecture node exactly once in the layered view", () => {
+    for (const project of projects) {
+      const study = project.caseStudy;
+      if (!study) continue;
+      const layered = getLayeredArchitecture(study);
+      expect(layered.map((node) => node.id).sort()).toEqual(
+        study.architectureNodes.map((node) => node.id).sort(),
+      );
+    }
   });
 });

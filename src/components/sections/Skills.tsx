@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Code2,
   Cloud,
@@ -39,13 +39,7 @@ export function Skills() {
   );
 }
 
-function SkillCategoryCard({
-  category,
-  icon,
-}: {
-  category: SkillCategory;
-  icon: React.ReactNode;
-}) {
+function SkillCategoryCard({ category, icon }: { category: SkillCategory; icon: ReactNode }) {
   const [selected, setSelected] = useState(category.skills[0] ?? "");
   const evidence = getSkillEvidence(selected);
 

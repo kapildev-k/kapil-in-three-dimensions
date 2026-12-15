@@ -1,11 +1,4 @@
-export type StoryStage =
-  | "hero"
-  | "about"
-  | "skills"
-  | "work"
-  | "journey"
-  | "approach"
-  | "contact";
+export type StoryStage = "hero" | "about" | "skills" | "work" | "journey" | "approach" | "contact";
 
 export type SkillGroup = "cloud" | "security" | "backend" | "frontend" | "observability";
 
@@ -44,7 +37,11 @@ const labels: ReadonlyArray<readonly [string, SkillGroup]> = [
   ["OpenTelemetry", "observability"],
 ];
 
-const slugify = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-$/, "");
+const slugify = (label: string) =>
+  label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/-$/, "");
 
 /** Deterministic positions keep SSR fallback and browser renders stable. */
 export const networkNodes: NetworkNode[] = labels.map(([label, group], index) => {
@@ -71,6 +68,31 @@ export const stageGroups: Record<StoryStage, readonly SkillGroup[]> = {
   approach: ["observability", "cloud"],
   contact: ["frontend", "cloud"],
 };
+
+const skillCenters: Record<SkillGroup, readonly [number, number, number]> = {
+  cloud: [-2.8, 1.25, 0],
+  security: [0, 1.55, -0.4],
+  backend: [2.8, 0.9, 0],
+  frontend: [-1.9, -1.65, 0.3],
+  observability: [1.65, -1.65, -0.2],
+};
+
+/** Cluster the same network into legible skill groups during the skills chapter. */
+export function getSkillOrbPosition(node: NetworkNode): readonly [number, number, number] {
+  const siblings = networkNodes.filter((candidate) => candidate.group === node.group);
+  const index = Math.max(
+    0,
+    siblings.findIndex((candidate) => candidate.id === node.id),
+  );
+  const angle = index * 2.4;
+  const radius = 0.45 + (index % 3) * 0.28;
+  const center = skillCenters[node.group];
+  return [
+    center[0] + Math.cos(angle) * radius,
+    center[1] + Math.sin(angle) * radius * 0.65,
+    center[2] + ((index % 3) - 1) * 0.35,
+  ];
+}
 
 export const cameraViews: Record<StoryStage, readonly [number, number, number]> = {
   hero: [0, 0.2, 11.8],

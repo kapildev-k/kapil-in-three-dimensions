@@ -5,6 +5,7 @@ import * as THREE from "three";
 import {
   attackPath,
   cameraViews,
+  getSkillOrbPosition,
   networkNodes,
   stageGroups,
   type NetworkNode,
@@ -67,7 +68,14 @@ function NetworkWorld({ stage }: { stage: StoryStage }) {
     () => networkNodes.map((node) => ({ ...node, vector: new THREE.Vector3(...node.position) })),
     [],
   );
-  const links = useMemo(() => nearestNodeLinks(nodes.map((node) => node.vector), 2), [nodes]);
+  const links = useMemo(
+    () =>
+      nearestNodeLinks(
+        nodes.map((node) => node.vector),
+        2,
+      ),
+    [nodes],
+  );
   const attackVectors = useMemo(
     () =>
       attackPath
@@ -92,11 +100,7 @@ function NetworkWorld({ stage }: { stage: StoryStage }) {
     const dt = Math.min(delta, 0.05);
     const damping = 1 - Math.exp(-2.8 * dt);
     const view = cameraViews[stage];
-    desiredCamera.set(
-      view[0] + pointer.x * 0.32,
-      view[1] - pointer.y * 0.22,
-      view[2],
-    );
+    desiredCamera.set(view[0] + pointer.x * 0.32, view[1] - pointer.y * 0.22, view[2]);
     state.camera.position.lerp(desiredCamera, damping);
     lookTarget.set(stage === "hero" ? 1.5 : 0, 0, 0);
     state.camera.lookAt(lookTarget);
@@ -118,6 +122,7 @@ function NetworkWorld({ stage }: { stage: StoryStage }) {
           key={node.id}
           node={node}
           index={index}
+          stage={stage}
           active={stageGroups[stage].includes(node.group)}
           attack={attackPath.includes(node.id as (typeof attackPath)[number])}
         />
@@ -129,24 +134,33 @@ function NetworkWorld({ stage }: { stage: StoryStage }) {
 function NetworkOrb({
   node,
   index,
+  stage,
   active,
   attack,
 }: {
   node: NetworkNode;
   index: number;
+  stage: StoryStage;
   active: boolean;
   attack: boolean;
 }) {
+  const orb = useRef<THREE.Group>(null);
   const mesh = useRef<THREE.Mesh>(null);
+  const target = useMemo(() => new THREE.Vector3(), []);
+  const skillPosition = useMemo(() => getSkillOrbPosition(node), [node]);
   const color = attack ? palette.cyan : NODE_COLORS[node.group];
   const label = useLabelTexture(node.label, active || attack);
-  useFrame((state) => {
+  useFrame((state, delta) => {
+    const damping = 1 - Math.exp(-3.2 * Math.min(delta, 0.05));
+    const position = stage === "skills" ? skillPosition : node.position;
+    target.set(...position);
+    orb.current?.position.lerp(target, damping);
     if (!mesh.current || (!attack && !active)) return;
     const pulse = 1 + Math.sin(state.clock.elapsedTime * 1.8 + index * 0.7) * 0.12;
     mesh.current.scale.setScalar(pulse);
   });
   return (
-    <group position={node.position}>
+    <group ref={orb} position={node.position}>
       <Glow scale={attack ? 1.25 : 0.8} color={color} opacity={active || attack ? 0.72 : 0.2} />
       <mesh ref={mesh}>
         <sphereGeometry args={[attack ? 0.095 : 0.065, 12, 12]} />

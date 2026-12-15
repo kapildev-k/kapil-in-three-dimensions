@@ -162,6 +162,9 @@
     html {
       scroll-behavior: auto;
     }
+    .boot-loader {
+      display: none !important;
+    }
     *,
     *::before,
     *::after {
@@ -389,8 +392,8 @@
   background: linear-gradient(
     180deg,
     transparent 0%,
-    oklch(0.145 0.018 262 / 0.32) 28%,
-    oklch(0.145 0.018 262 / 0.72) 100%
+    oklch(0.145 0.018 262 / 0.12) 28%,
+    oklch(0.145 0.018 262 / 0.6) 100%
   );
 }
 .hero-stage {

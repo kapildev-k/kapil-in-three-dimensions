@@ -3,7 +3,7 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { getProject, projects } from "@/content/portfolio";
 import { Reveal } from "@/components/site/Reveal";
-import { ArchitectureDiagram } from "@/components/site/ArchitectureDiagram";
+import { ArchitectureExperience } from "@/components/site/ArchitectureExperience";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { Navbar } from "@/components/sections/Navbar";
 import { Button } from "@/components/ui/button";
@@ -131,6 +131,34 @@ function ProjectPage() {
               </div>
             </dl>
           )}
+          {study && (
+            <dl className="mt-6 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2">
+              <div className="bg-surface/80 p-5">
+                <dt className="label-mono text-cyan">Problem</dt>
+                <dd className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {study.problemStatement}
+                </dd>
+              </div>
+              <div className="bg-surface/80 p-5">
+                <dt className="label-mono text-cyan">My role</dt>
+                <dd className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {project.contributions[0]}
+                </dd>
+              </div>
+              <div className="bg-surface/80 p-5">
+                <dt className="label-mono text-cyan">Tech stack</dt>
+                <dd className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {project.technologies.slice(0, 6).join(" · ")}
+                </dd>
+              </div>
+              <div className="bg-surface/80 p-5">
+                <dt className="label-mono text-cyan">Outcome</dt>
+                <dd className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {study.verifiedOutcomes[0]}
+                </dd>
+              </div>
+            </dl>
+          )}
           {study?.slug === "jedai-monitoring" && (
             <p className="mt-5 max-w-[68ch] border-l border-violet pl-4 text-sm leading-7 text-muted-foreground">
               Proof-of-concept scope: container log collection, redaction, HTTPS ingestion and
@@ -202,7 +230,7 @@ function ProjectPage() {
                   Select a component to trace its inputs and outputs, or expand the diagram for a
                   closer look.
                 </p>
-                <ArchitectureDiagram key={project.slug} study={study} />
+                <ArchitectureExperience key={project.slug} study={study} />
               </CaseStudySection>
             </div>
 

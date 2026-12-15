@@ -10,7 +10,7 @@
 - [x] Verify tests, all project navigation, diagrams, downloads and desktop/mobile layouts
 - [x] Audit accessibility, SEO and development-preview performance
 - [x] Phase 1: build and verify the 3D hero, recruiter summary, sticky actions, loading, Lenis and cursor
-- [ ] Phase 2: build and verify scroll-driven camera stages and evidence-backed floating skill nodes
-- [ ] Phase 3: build and verify project tilt cards, 3D architecture and Replay flow
-- [ ] Run final content tests and desktop/mobile/reduced-motion regression checks
+- [x] Phase 2: build and verify scroll-driven camera stages and evidence-backed floating skill nodes
+- [x] Phase 3: build and verify project tilt cards, 3D architecture and Replay flow
+- [x] Run final content tests and desktop/mobile/reduced-motion regression checks
 - [ ] Add real application screenshots when owner-supplied images are available
