@@ -13,4 +13,8 @@
 - [x] Phase 2: build and verify scroll-driven camera stages and evidence-backed floating skill nodes
 - [x] Phase 3: build and verify project tilt cards, 3D architecture and Replay flow
 - [x] Run final content tests and desktop/mobile/reduced-motion regression checks
+- [ ] Polish hero and architecture 3D readability, scaling and interactions
+- [ ] Fix anchor offsets, diagram label wrapping, section scrims and featured project grouping
+- [ ] Verify social metadata and sharing image
+- [ ] Hide the published-site Lovable badge (requires a Pro plan or higher)
 - [ ] Add real application screenshots when owner-supplied images are available

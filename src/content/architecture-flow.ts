@@ -23,7 +23,7 @@ export function getLayeredArchitecture(study: CaseStudy): LayeredNode[] {
       (candidate) => layerForNode(candidate) === layer,
     );
     const index = siblings.findIndex((candidate) => candidate.id === node.id);
-    const y = (index - (siblings.length - 1) / 2) * 1.25;
+    const y = (index - (siblings.length - 1) / 2) * 1.05;
     return { ...node, layer, position: [layerX[layer], y, 0] };
   });
 }

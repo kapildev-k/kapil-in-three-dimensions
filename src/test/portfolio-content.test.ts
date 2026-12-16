@@ -24,6 +24,14 @@ describe("Portfolio content", () => {
     expect(contact.linkedin).toBe("https://www.linkedin.com/in/kapildev-k-69ab1a26b");
   });
 
+  it("leads with CAPE and keeps the three featured projects first", () => {
+    expect(projects.slice(0, 3).map((project) => project.slug)).toEqual([
+      "cape",
+      "nethra-endpoint-compliance",
+      "private-rag-system",
+    ]);
+  });
+
   it("gives every project card a working detail page", () => {
     expect(projects).toHaveLength(7);
     for (const p of projects) {

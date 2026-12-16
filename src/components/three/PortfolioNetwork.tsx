@@ -36,7 +36,7 @@ export default function PortfolioNetwork({
       gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1;
+        gl.toneMappingExposure = 1.12;
       }}
     >
       <SceneContent stage={stage} />
@@ -53,7 +53,7 @@ function SceneContent({ stage }: { stage: StoryStage }) {
       <NetworkWorld stage={stage} />
       <ReadySignal />
       <EffectComposer multisampling={0}>
-        <Bloom intensity={0.75} luminanceThreshold={0.28} luminanceSmoothing={0.5} mipmapBlur />
+        <Bloom intensity={0.95} luminanceThreshold={0.24} luminanceSmoothing={0.5} mipmapBlur />
         <Vignette eskil={false} offset={0.18} darkness={0.55} />
       </EffectComposer>
     </>
@@ -102,21 +102,24 @@ function NetworkWorld({ stage }: { stage: StoryStage }) {
     const view = cameraViews[stage];
     desiredCamera.set(view[0] + pointer.x * 0.32, view[1] - pointer.y * 0.22, view[2]);
     state.camera.position.lerp(desiredCamera, damping);
-    lookTarget.set(stage === "hero" ? 1.5 : 0, 0, 0);
+    lookTarget.set(stage === "hero" ? 1.65 : 0, stage === "hero" ? -0.35 : 0, 0);
     state.camera.lookAt(lookTarget);
     if (group.current) {
       group.current.rotation.y += dt * (stage === "hero" ? 0.055 : 0.025);
       group.current.rotation.x += (pointer.y * 0.055 - group.current.rotation.x) * damping;
-      const targetX = stage === "hero" ? 2.7 : 0;
+      const targetX = stage === "hero" ? 3.15 : 0;
+      const targetY = stage === "hero" ? -0.5 : 0;
       group.current.position.x += (targetX - group.current.position.x) * damping;
+      group.current.position.y += (targetY - group.current.position.y) * damping;
     }
   });
 
   return (
-    <group ref={group} position={[2.7, 0, 0]}>
-      <Links segments={links} color={palette.blue} opacity={0.2} />
-      <Links segments={attackSegments} color={palette.cyan} opacity={0.9} />
-      <Flow curves={attackCurves} perCurve={3} speed={0.28} size={0.14} />
+    <group ref={group} position={[3.15, -0.5, 0]}>
+      <Links segments={links} color={palette.blue} opacity={0.26} />
+      <Links segments={attackSegments} color={palette.cyan} opacity={0.95} />
+      <AttackPath curves={attackCurves} />
+      <Flow curves={attackCurves} perCurve={4} speed={0.42} size={0.22} />
       {nodes.map((node, index) => (
         <NetworkOrb
           key={node.id}
@@ -129,6 +132,26 @@ function NetworkWorld({ stage }: { stage: StoryStage }) {
       ))}
     </group>
   );
+}
+
+function AttackPath({ curves }: { curves: THREE.LineCurve3[] }) {
+  const geometries = useMemo(
+    () => curves.map((curve) => new THREE.TubeGeometry(curve, 16, 0.022, 6, false)),
+    [curves],
+  );
+  useEffect(() => () => geometries.forEach((geometry) => geometry.dispose()), [geometries]);
+
+  return geometries.map((geometry, index) => (
+    <mesh key={index} geometry={geometry}>
+      <meshBasicMaterial
+        color={palette.cyan}
+        transparent
+        opacity={0.82}
+        depthWrite={false}
+        blending={THREE.AdditiveBlending}
+      />
+    </mesh>
+  ));
 }
 
 function NetworkOrb({
@@ -161,16 +184,16 @@ function NetworkOrb({
   });
   return (
     <group ref={orb} position={node.position}>
-      <Glow scale={attack ? 1.25 : 0.8} color={color} opacity={active || attack ? 0.72 : 0.2} />
+      <Glow scale={attack ? 1.7 : 1.15} color={color} opacity={active || attack ? 0.88 : 0.32} />
       <mesh ref={mesh}>
-        <sphereGeometry args={[attack ? 0.095 : 0.065, 12, 12]} />
-        <meshBasicMaterial color={color} transparent opacity={active || attack ? 1 : 0.38} />
+        <sphereGeometry args={[attack ? 0.16 : 0.105, 16, 16]} />
+        <meshBasicMaterial color={color} transparent opacity={active || attack ? 1 : 0.55} />
       </mesh>
-      <sprite position={[0, 0.27, 0]} scale={[1.3, 0.32, 1]}>
+      <sprite position={[0, 0.43, 0]} scale={[1.65, 0.42, 1]}>
         <spriteMaterial
           map={label}
           transparent
-          opacity={active || attack ? 0.9 : 0.34}
+          opacity={active || attack ? 1 : 0.62}
           depthWrite={false}
         />
       </sprite>
@@ -186,11 +209,20 @@ function useLabelTexture(text: string, emphasized: boolean) {
     const context = canvas.getContext("2d");
     if (context) {
       context.clearRect(0, 0, 512, 128);
-      context.font = "500 34px Inter, sans-serif";
+      context.beginPath();
+      context.roundRect(18, 20, 476, 88, 18);
+      context.fillStyle = emphasized ? "rgba(8, 11, 18, 0.9)" : "rgba(8, 11, 18, 0.76)";
+      context.fill();
+      context.strokeStyle = emphasized
+        ? "rgba(94, 231, 255, 0.38)"
+        : "rgba(156, 194, 255, 0.2)";
+      context.lineWidth = 2;
+      context.stroke();
+      context.font = "600 38px Inter, sans-serif";
       context.textAlign = "center";
       context.textBaseline = "middle";
-      context.fillStyle = emphasized ? "#dffaff" : "#9cc2ff";
-      context.fillText(text, 256, 64, 480);
+      context.fillStyle = emphasized ? "#f4fdff" : "#c9dcf8";
+      context.fillText(text, 256, 64, 440);
     }
     const map = new THREE.CanvasTexture(canvas);
     map.colorSpace = THREE.SRGBColorSpace;

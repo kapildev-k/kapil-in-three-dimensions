@@ -31,8 +31,21 @@ export const Route = createFileRoute("/")({
           "Portfolio of Kapildev K: cloud security, endpoint compliance, monitoring intelligence and backend systems, with real project architecture and engineering case studies.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://kapildev-portfolio.lovable.app/" },
+      {
+        property: "og:image",
+        content: "https://kapildev-portfolio.lovable.app/og-kapildev.png",
+      },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Portrait of Kapildev K" },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "twitter:image",
+        content: "https://kapildev-portfolio.lovable.app/og-kapildev.png",
+      },
     ],
+    links: [{ rel: "canonical", href: "https://kapildev-portfolio.lovable.app/" }],
   }),
   component: Index,
 });
@@ -45,7 +58,7 @@ function Index() {
         <ScrollProgress />
         <Navbar />
         <Hero />
-        <div className="bg-background/60">
+        <div className="content-scrim">
           <About />
           <Results />
           <Skills />

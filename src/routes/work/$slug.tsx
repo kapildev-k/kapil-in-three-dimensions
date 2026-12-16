@@ -14,26 +14,31 @@ export const Route = createFileRoute("/work/$slug")({
     if (!project) throw notFound();
     return { project };
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: `${loaderData?.project.title ?? "Unavailable project"} — Kapildev K` },
-      {
-        name: "description",
-        content: loaderData?.project.overview ?? "Engineering case studies by Kapildev K.",
-      },
-      {
-        property: "og:title",
-        content: `${loaderData?.project.title ?? "Unavailable project"} — Kapildev K`,
-      },
-      {
-        property: "og:description",
-        content: loaderData?.project.overview ?? "Engineering case studies by Kapildev K.",
-      },
-      { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary_large_image" },
-      ...(!loaderData ? [{ name: "robots", content: "noindex" }] : []),
-    ],
-  }),
+  head: ({ params, loaderData }) => {
+    const url = `https://kapildev-portfolio.lovable.app/work/${encodeURIComponent(params.slug)}`;
+    return {
+      meta: [
+        { title: `${loaderData?.project.title ?? "Unavailable project"} — Kapildev K` },
+        {
+          name: "description",
+          content: loaderData?.project.overview ?? "Engineering case studies by Kapildev K.",
+        },
+        {
+          property: "og:title",
+          content: `${loaderData?.project.title ?? "Unavailable project"} — Kapildev K`,
+        },
+        {
+          property: "og:description",
+          content: loaderData?.project.overview ?? "Engineering case studies by Kapildev K.",
+        },
+        { property: "og:type", content: "article" },
+        { property: "og:url", content: url },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(!loaderData ? [{ name: "robots", content: "noindex" }] : []),
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: ProjectPage,
 });
 
@@ -65,7 +70,7 @@ function CaseStudySection({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-32 border-t border-border py-10 md:py-12">
+    <section id={id} className="case-study-anchor border-t border-border py-10 md:py-12">
       <div className="mb-6 flex items-baseline gap-4">
         <span className="label-mono shrink-0 text-cyan">{index}</span>
         <h2 className="text-2xl font-semibold leading-tight">{title}</h2>
@@ -194,7 +199,7 @@ function ProjectPage() {
               </div>
             </nav>
 
-            <div id="context" className="grid scroll-mt-32 gap-10 py-10 md:grid-cols-2 md:py-12">
+            <div id="context" className="grid case-study-anchor gap-10 py-10 md:grid-cols-2 md:py-12">
               <Reveal>
                 <p className="label-mono mb-4 text-cyan">01 / The problem</p>
                 <h2 className="text-2xl font-semibold">Why this system was needed</h2>
@@ -215,7 +220,7 @@ function ProjectPage() {
               <EvidenceList items={project.objectives} />
             </CaseStudySection>
 
-            <div id="contribution" className="scroll-mt-32">
+            <div id="contribution" className="case-study-anchor">
               <CaseStudySection index="04" title="My contribution">
                 <p className="max-w-[68ch] text-sm leading-7 text-muted-foreground">
                   The specific design and implementation work I owned within this project.
@@ -224,7 +229,7 @@ function ProjectPage() {
               </CaseStudySection>
             </div>
 
-            <div id="architecture" className="scroll-mt-32">
+            <div id="architecture" className="case-study-anchor">
               <CaseStudySection index="05" title="System architecture">
                 <p className="max-w-[68ch] text-sm leading-7 text-muted-foreground">
                   Select a component to trace its inputs and outputs, or expand the diagram for a
@@ -247,7 +252,7 @@ function ProjectPage() {
               </div>
             </CaseStudySection>
 
-            <div id="implementation" className="scroll-mt-32">
+            <div id="implementation" className="case-study-anchor">
               <CaseStudySection index="07" title="Implementation details">
                 <div className="max-w-4xl divide-y divide-border">
                   {study.technicalImplementation.map((item, i) => (
@@ -262,7 +267,7 @@ function ProjectPage() {
               </CaseStudySection>
             </div>
 
-            <div id="challenges" className="scroll-mt-32">
+            <div id="challenges" className="case-study-anchor">
               <CaseStudySection index="08" title="Engineering challenges">
                 <EvidenceList items={study.challenges} />
               </CaseStudySection>
@@ -288,7 +293,7 @@ function ProjectPage() {
               </CaseStudySection>
             )}
 
-            <div id="outcomes" className="scroll-mt-32">
+            <div id="outcomes" className="case-study-anchor">
               <CaseStudySection index="11" title="Results & verified outcomes">
                 <EvidenceList items={study.verifiedOutcomes} />
                 <p className="mt-6 font-mono text-xs leading-6 text-muted-foreground">

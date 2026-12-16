@@ -11,6 +11,23 @@ const TONE: Record<string, string> = {
   external: "var(--muted-foreground)",
 };
 
+function splitLabel(label: string): [string] | [string, string] {
+  if (label.length <= 14 || !label.includes(" ")) return [label];
+  const words = label.split(" ");
+  let splitAt = 1;
+  let bestScore = Number.POSITIVE_INFINITY;
+  for (let index = 1; index < words.length; index++) {
+    const first = words.slice(0, index).join(" ");
+    const second = words.slice(index).join(" ");
+    const score = Math.max(first.length, second.length) * 2 + Math.abs(first.length - second.length);
+    if (score < bestScore) {
+      bestScore = score;
+      splitAt = index;
+    }
+  }
+  return [words.slice(0, splitAt).join(" "), words.slice(splitAt).join(" ")];
+}
+
 /** Static 2D preview of a case study's real architecture nodes and edges. */
 export function ArchitecturePreview({
   study,
@@ -30,7 +47,7 @@ export function ArchitecturePreview({
     maxY = Math.max(...ys);
   const W = 400,
     H = 220,
-    pad = 34;
+    pad = 56;
   const px = (x: number) => pad + ((x - minX) / Math.max(1, maxX - minX)) * (W - pad * 2);
   const py = (y: number) => pad + ((y - minY) / Math.max(1, maxY - minY)) * (H - pad * 2);
   const byId = new Map(study.architectureNodes.map((n) => [n.id, n]));
@@ -66,23 +83,33 @@ export function ArchitecturePreview({
           />
         );
       })}
-      {study.architectureNodes.map((n) => (
-        <g key={n.id} transform={`translate(${px(n.x)} ${py(n.y)})`}>
-          <circle r="9" fill="var(--background)" stroke={TONE[n.type]} strokeWidth="1.4" />
-          <circle r="3" fill={TONE[n.type]} />
-          {labels && (
-            <text
-              y="21"
-              textAnchor="middle"
-              fontSize="8.5"
-              fill="var(--muted-foreground)"
-              fontFamily="var(--font-mono)"
-            >
-              {n.label.length > 18 ? `${n.label.slice(0, 17)}…` : n.label}
-            </text>
-          )}
-        </g>
-      ))}
+      {study.architectureNodes.map((n) => {
+        const lines = splitLabel(n.label);
+        return (
+          <g key={n.id} transform={`translate(${px(n.x)} ${py(n.y)})`}>
+            <circle r="9" fill="var(--background)" stroke={TONE[n.type]} strokeWidth="1.4" />
+            <circle r="3" fill={TONE[n.type]} />
+            {labels && (
+              <text
+                y={lines.length > 1 ? 18 : 21}
+                textAnchor="middle"
+                fontSize="9"
+                fill="var(--foreground)"
+                fontFamily="var(--font-mono)"
+                stroke="var(--background)"
+                strokeWidth="2.5"
+                paintOrder="stroke"
+              >
+                {lines.map((line, index) => (
+                  <tspan key={`${line}-${index}`} x="0" dy={index === 0 ? 0 : 11}>
+                    {line}
+                  </tspan>
+                ))}
+              </text>
+            )}
+          </g>
+        );
+      })}
     </svg>
   );
 }

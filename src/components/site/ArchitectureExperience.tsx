@@ -67,13 +67,16 @@ export function ArchitectureExperience({ study }: { study: CaseStudy }) {
             data-replay-key={replayKey}
             role="img"
             aria-label={`${study.shortTitle} layered architecture with animated data flow`}
-            className="relative mt-4 h-[430px] overflow-hidden rounded-lg border border-border bg-surface/40"
+            className="relative mt-4 h-[520px] min-h-[420px] overflow-hidden rounded-lg border border-border bg-surface/40 md:h-[560px]"
           >
             <ClientOnly fallback={<ArchitecturePreview study={study} />}>
               <Suspense fallback={<ArchitecturePreview study={study} />}>
                 <ArchitectureFlow study={study} replayKey={replayKey} />
               </Suspense>
             </ClientOnly>
+            <p className="pointer-events-none absolute bottom-3 left-3 rounded-md border border-border bg-background/90 px-3 py-2 font-mono text-[10px] text-muted-foreground">
+              Drag to rotate · Click a node to trace
+            </p>
           </div>
         </SceneBoundary>
       ) : (

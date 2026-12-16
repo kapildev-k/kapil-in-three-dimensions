@@ -65,6 +65,8 @@
 
 :root {
   --radius: 0.875rem;
+  --header-height: 4rem;
+  --case-subnav-height: 3.5rem;
   --background: oklch(0.145 0.018 262);
   --surface: oklch(0.18 0.03 264);
   --surface-raised: oklch(0.22 0.04 265);
@@ -153,7 +155,7 @@
     letter-spacing: 0;
   }
   section[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: var(--header-height);
   }
   ::selection {
     background: oklch(0.84 0.14 205 / 0.3);
@@ -385,12 +387,26 @@
   --gradient-hero-veil: linear-gradient(
     90deg,
     var(--background) 0%,
-    oklch(0.145 0.018 262 / 0.92) 38%,
-    oklch(0.145 0.018 262 / 0.25) 100%
+    oklch(0.145 0.018 262 / 0.96) 32%,
+    oklch(0.145 0.018 262 / 0.58) 50%,
+    oklch(0.145 0.018 262 / 0.08) 74%,
+    transparent 100%
+  );
+  --gradient-content-scrim: linear-gradient(
+    90deg,
+    oklch(0.145 0.018 262 / 0.94) 0%,
+    oklch(0.145 0.018 262 / 0.86) 52%,
+    oklch(0.145 0.018 262 / 0.76) 100%
   );
 }
 .hero-veil {
   background: var(--gradient-hero-veil);
+}
+.content-scrim {
+  background: var(--gradient-content-scrim);
+}
+.case-study-anchor {
+  scroll-margin-top: calc(var(--header-height) + var(--case-subnav-height));
 }
 .story-scene-veil {
   background: linear-gradient(
