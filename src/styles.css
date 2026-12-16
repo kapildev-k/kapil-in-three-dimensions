@@ -165,6 +165,10 @@
     .boot-loader {
       display: none !important;
     }
+    .motion-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
     *,
     *::before,
     *::after {

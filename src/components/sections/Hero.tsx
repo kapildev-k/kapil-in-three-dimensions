@@ -11,9 +11,10 @@ export function Hero() {
       <div className="hero-veil pointer-events-none absolute inset-0" aria-hidden />
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-12 pt-28 md:pb-16 md:pt-36">
         <motion.div
-          initial={reduced ? false : { opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1.5 font-mono text-xs text-success"
+          transition={{ duration: reduced ? 0 : 0.4 }}
+          className="motion-reveal mb-6 inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1.5 font-mono text-xs text-success"
         >
           <span className="relative flex size-2">
             <span className="ping-ring absolute inline-flex size-full rounded-full bg-success" />
@@ -22,9 +23,10 @@ export function Hero() {
           Open to work
         </motion.div>
         <motion.div
-          initial={reduced ? false : { opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-7 flex max-w-3xl items-center gap-4"
+          transition={{ duration: reduced ? 0 : 0.4 }}
+          className="motion-reveal mb-7 flex max-w-3xl items-center gap-4"
         >
           <img
             src={contact.photoUrl}
@@ -41,11 +43,10 @@ export function Hero() {
           {profile.headline.map((line, i) => (
             <motion.span
               key={line}
-              className={`block ${i === 1 ? "text-cyan" : i === 2 ? "text-muted-foreground" : "text-foreground"}`}
-              initial={reduced ? false : { opacity: 0, y: 22 }}
+              className={`motion-reveal block ${i === 1 ? "text-cyan" : i === 2 ? "text-muted-foreground" : "text-foreground"}`}
+              initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
-              style={reduced ? { opacity: 1, transform: "none" } : undefined}
-              transition={{ duration: 0.65, delay: i * 0.12 }}
+              transition={{ duration: reduced ? 0 : 0.65, delay: reduced ? 0 : i * 0.12 }}
             >
               {line}
             </motion.span>
